@@ -43,7 +43,7 @@
         <!-- 固定机架 -->
         <!-- ========================= -->
 
-        <body name="frame">
+        <body name="frame" euler = "0 0 1.5708">
 
             <!-- 工作台 -->
             <geom name="table"
