@@ -32,7 +32,7 @@
         <!-- 固定机架 -->
         <!-- ========================= -->
 
-        <body name="frame">
+        <body name="frame" euler = "0 0 -1.5708">
 
             <!-- 工作台 -->
             <geom name="table"
@@ -97,25 +97,25 @@
             <geom name = "y_belt_r_t"
                 type = "box"
                 pos = "0.25 -0.0525 -0.014"
-                size = "0.35 0.0075 0.001"
+                size = "0.3425 0.0075 0.001"
                 rgba = "0.12 0.12 0.12 1"/>
 
             <geom name = "y_belt_r_b"
                 type = "box"
                 pos = "0.25 -0.0525 -0.031"
-                size = "0.35 0.0075 0.001"
+                size = "0.3425 0.0075 0.001"
                 rgba = "0.12 0.12 0.12 1"/>
 
             <geom name = "y_belt_l_t"
                 type = "box"
                 pos = "0.25 0.8525 -0.014"
-                size = "0.35 0.0075 0.001"
+                size = "0.3425 0.0075 0.001"
                 rgba = "0.12 0.12 0.12 1"/>
 
             <geom name = "y_belt_l_b"
                 type = "box"
                 pos = "0.25 0.8525 -0.031"
-                size = "0.35 0.0075 0.001"
+                size = "0.3425 0.0075 0.001"
                 rgba = "0.12 0.12 0.12 1"/>
 
             <!-- ========================= -->
@@ -129,19 +129,19 @@
                       size="0.0285 0.0285 0.0375"
                       rgba="0.1 0.1 0.1 1"/>
 
-                <geom name="Y_motor_shaft"
+                <geom name="y_motor_shaft"
                       type="cylinder"
                       pos="0 0 0"
                       size="0.006 0.4525"
                       rgba="0.5 0.5 0.5 1"/>
 
-                <geom name="Y_motor_coupling_r"
+                <geom name="y_motor_coupling_r"
                       type="cylinder"
                       pos="0 0 0.0415"
                       size="0.015 0.018"
                       rgba="0.2 0.2 0.2 1"/>
 
-                <geom name="Y_motor_coupling_l"
+                <geom name="y_motor_coupling_l"
                       type="cylinder"
                       pos="0 0 -0.0415"
                       size="0.015 0.013"
@@ -171,7 +171,13 @@
                     <geom name="beam_body"
                           type="box"
                           size="0.01 0.4475 0.025"
-                          rgba="0.75 0.75 0.78 1"/>
+                          rgba="0.75 0.75 0.75 1"/>
+
+                    <geom name = "rail"
+                        type = "box"
+                        pos = "0 0 0.03"
+                        size = "0.01 0.4475 0.005"
+                        rgba = "0.5 0.5 0.5 1"/>
 
                     <geom name = "beam_slider_r"
                         type = "box"
@@ -186,7 +192,7 @@
                         rgba = "0.5 0.5 0.5 1"/>
 
                     <!-- X轴驱动电机 -->
-                    <body name="x_motor" pos="0 -0.476 -0.0575">
+                    <body name="x_motor" pos="0.01 -0.476 -0.0575">
 
                         <geom name="x_motor_body"
                               type="box"
@@ -195,80 +201,103 @@
 
                         <geom name="x_motor_shaft"
                               type="cylinder"
-                              pos="0 0 0.0675"
-                              size="0.006 0.03"
+                              pos="0 0 0.0475"
+                              size="0.006 0.015"
                               rgba="0.5 0.5 0.5 1"/>
 
                         <geom name="x_motor_roller"
                               type="cylinder"
-                              pos="0 0 0.0525"
+                              pos="0 0 0.0575"
                               size="0.0075 0.015"
                               rgba="0.8 0.8 0.8 1"/>
 
+                        <geom name = "x_belt_front"
+                            type = "box"
+                            pos = "0.0085 0.476 0.0575"
+                            size = "0.001 0.475 0.0075"
+                            rgba = "0.12 0.12 0.12 1"/>
+
+                        <geom name = "x_belt_behind"
+                            type = "box"
+                            pos = "-0.025 0.476 0.0575"
+                            size = "0.001 0.475 0.0075"
+                            rgba = "0.12 0.12 0.12 1"/>
+
+                        <geom name = "x_roller"
+                            type = "cylinder"
+                            pos = "-0.00825 0.95 0.0575"
+                            size = "0.01575 0.015"
+                            rgba = "0.8 0.8 0.8 1"/>
+
                     </body>
-
-                    X轴从动轮
-                    <body name="X_idler" pos="0.32 0 0">
-
-                        <geom name="X_idler_pulley"
-                              type="cylinder"
-                              size="0.014 0.008"
-                              euler="0 1.5708 0"
-                              rgba="0.2 0.2 0.2 1"/>
-
-                    </body>
-
-                    <!-- X轴同步带 -->
-                    <geom name="X_belt"
-                          type="box"
-                          pos="0 0 0.035"
-                          size="0.32 0.004 0.002"
-                          rgba="0.12 0.12 0.12 1"/>
 
                     <!-- ========================= -->
                     <!-- X轴滑块及激光头 -->
                     <!-- ========================= -->
 
-                    <body name="X_carriage" pos="0 0 0.04">
+                    <body name="x_carriage" pos="0.02 -0.4 -0.09">
 
                         <joint name="x_slide"
                                type="slide"
-                               axis="1 0 0"
-                               range="-0.25 0.25"
+                               axis="0 1 0"
+                               range="0 0.8"
                                limited="true"
                                damping="10"/>
 
-                        <geom name="X_block"
-                              type="box"
-                              size="0.035 0.035 0.025"
-                              rgba="0.15 0.25 0.8 1"/>
+                        <geom name = "x_block_slider"
+                            type = "box"
+                            pos = "-0.02 0 0.13"
+                            size = "0.01 0.015 0.005"
+                            rgba = "0.5 0.5 0.5 1"/>
 
-                        <!-- 激光头 -->
-                        <body name="laser_head" pos="0 0 -0.045">
+                        <geom name = "x_block_board0"
+                            type = "box"
+                            pos = "-0.02 0.03 0.13"
+                            size = "0.01 0.015 0.005"
+                            rgba = "0.75 0.75 0.75 1"/>
 
-                            <geom name="laser_head_body"
-                                  type="cylinder"
-                                  size="0.025 0.035"
-                                  rgba="0.2 0.2 0.22 1"/>
+                        <geom name = "x_block_board1"
+                            type = "box"
+                            pos = "-0.02 -0.03 0.13"
+                            size = "0.01 0.015 0.005"
+                            rgba = "0.75 0.75 0.75 1"/>
 
-                            <!-- 喷嘴 -->
-                            <body name="laser_nozzle" pos="0 0 -0.055">
+                        <geom name = "x_block_board2"
+                            type = "box"
+                            pos = "0.0015 0 0.1"
+                            size = "0.002 0.012 0.035"
+                            rgba = "0.75 0.75 0.75 1"/>
 
-                                <geom name="nozzle"
-                                      type="cylinder"
-                                      size="0.012 0.025"
-                                      rgba="0.8 0.65 0.15 1"/>
+                        <geom name = "x_block_board3"
+                            type = "box"
+                            pos = "-0.00625 0 0.1"
+                            size = "0.00375 0.012 0.035"
+                            rgba = "0.75 0.75 0.75 1"/>
 
-                                <!-- 激光束 -->
-                                <geom name="laser_beam"
-                                      type="cylinder"
-                                      pos="0 0 -0.06"
-                                      size="0.002 0.035"
-                                      rgba="1 0 0 0.5"/>
+                        <geom name = "x_block_board4"
+                            type = "box"
+                            pos = "-0.0015 0 0.12"
+                            size = "0.001 0.012 0.015"
+                            rgba = "0.75 0.75 0.75 1"/>
 
-                            </body>
+                        <geom name = "x_block_board5"
+                            type = "box"
+                            pos = "-0.02 0 0.14"
+                            size = "0.01 0.015 0.005"
+                            rgba = "0.75 0.75 0.75 1"/>
 
-                        </body>
+                        <geom name="nozzle"
+                                type="cylinder"
+                                pos = "0 0 0.04"
+                                size="0.012 0.03"
+                                rgba="0.75 0.75 0.75 1"/>
+
+                        <!-- 激光束 -->
+                        <geom name="laser_beam"
+                                type="cylinder"
+                                pos="0 0 0.02"
+                                size="0.001 0.02"
+                                rgba="1 0 0 0.5"/>
 
                     </body>
 
@@ -286,18 +315,18 @@
 
     <actuator>
 
-        <position name="Y_axis_position"
+        <position name="y_axis_position"
                   joint="y_slide"
                   kp="100"
                   kv="50"
                   ctrlrange="0 0.4"
                   forcerange="-10 10"/>
 
-        <position name="X_axis_position"
+        <position name="x_axis_position"
                   joint="x_slide"
                   kp="100"
                   kv="50"
-                  ctrlrange="0 0.4"
+                  ctrlrange="0 0.8"
                   forcerange="-10 10"/>
 
     </actuator>
