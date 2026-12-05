@@ -6,7 +6,6 @@ import numpy as np
 import threading
 import logging
 
-from co2_gantry_package.crc32c import crc32c
 from co2_gantry_package.model import build, BOARD_CENTER
 from co2_gantry_package.marker import Marker
 from co2_gantry_package.control import command

@@ -10,7 +10,7 @@ def _make_table():
 
 _CRC_TAB = _make_table()
 
-def crc32c(data: bytes, crc: int = 0xFFFFFFFF) -> int:
+def crc32c_calc(data: bytes, crc: int = 0xFFFFFFFF) -> int:
     for b in data:
         crc = _CRC_TAB[(crc^b) & 0xFF] ^ (crc>>8)
     return crc ^ 0xFFFFFFFF

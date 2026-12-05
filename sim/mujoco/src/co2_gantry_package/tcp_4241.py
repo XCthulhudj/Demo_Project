@@ -15,6 +15,8 @@ class TcpServer:
         self.socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
         self.client_socket = None
         self.client_addr = None
+        self.flag = 0
+        self.size = 0
 
     def creat(self):
         self.logger.info("Created the socket")
@@ -29,6 +31,8 @@ class TcpServer:
                 self.logger.info("Waiting for client...")
                 self.socket.listen(128)
                 self.client_socket, self.client_addr = self.socket.accept()
+                self.client_socket.settimeout(5)
+                self.logger.info("Successfully connected")
             except socket.timeout: return
         else: return
 
@@ -44,18 +48,40 @@ class TcpServer:
         if self.client_addr == None or self.client_socket == None:
             return
         try:
+
+            self.logger.info("Waiting for task...")
+
             data = self.client_socket.recv(1024)
             if data:
                 for line in data.split(b"\r\n"):
                     if not line: continue
-                    line = protocol_judge(line)
+                    line, self.flag, self.size = protocol_judge(line)
                     self.client_socket.sendall(line)
+
+                if self.flag == 1:
+                    self.logger.info("Start getting point set")
+                    src = bytearray()
+                    while len(src) < self.size:
+                        chunk = self.client_socket.recv(self.size-len(src))
+                        if not chunk:
+                            raise ConnectionAbortedError
+                        else:
+                            src += chunk
+                    line0, line1 = protocol_parsing(src)
+                    self.client_socket.sendall(line0)
+                    self.client_socket.sendall(line1)
+
+                    self.flag = 0
             else:
                 self.close()
+
         except socket.timeout:
             return
+        except ConnectionAbortedError as e:
+            self.logger.warning("Connection was aborted: %s",e)
+            self.close()
         except ConnectionResetError as e:
-            self.logger.warning("Connection Reset: %s", e)
+            self.logger.warning("Connection reset: %s", e)
             self.close()
         except OSError as e:
             self.logger.error("Socket error: %s", e)
