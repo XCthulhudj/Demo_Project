@@ -8,7 +8,7 @@ import logging
 
 from co2_gantry_package.model import build, BOARD_CENTER
 from co2_gantry_package.marker import Marker
-from co2_gantry_package.control import command
+from co2_gantry_package.control import *
 from co2_gantry_package.tcp_4241 import TcpServer
 
 # import sys
@@ -36,6 +36,10 @@ def simulator():
         if key == 32:
             marker.toggle()
 
+    def joint_pos(m, d, name):
+        jid = mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_JOINT, name)
+        return d.qpos[m.jnt_qposadr[jid]]
+
     with mujoco.viewer.launch_passive(m, d, key_callback=on_key) as viewer:
         viewer.cam.lookat[:] = (BOARD_CENTER[0], BOARD_CENTER[0], 0.0)
         viewer.cam.distance, viewer.cam.azimuth, viewer.cam.elevation = 1.75, 128, -34
@@ -49,7 +53,11 @@ def simulator():
                     if np.abs(d.ctrl - last_cmd).max() > 1e-6:
                         state["auto"] = False
                     else:
-                        command(d, d.time)
+                        if point_run(d, joint_pos(m, d, "y_slide"), joint_pos(m, d, "x_slide")):
+                            marker.laser_on()
+                        else:
+                            marker.laser_off()
+
                         last_cmd = d.ctrl.copy()
                 mujoco.mj_step(m,d)
                 marker.update()

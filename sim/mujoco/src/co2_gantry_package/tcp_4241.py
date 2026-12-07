@@ -55,7 +55,7 @@ class TcpServer:
             if data:
                 for line in data.split(b"\r\n"):
                     if not line: continue
-                    line, self.flag, self.size = protocol_judge(line)
+                    line, self.flag, self.size = Parser.protocol_judge(line)
                     self.client_socket.sendall(line)
 
                 if self.flag == 1:
@@ -67,9 +67,15 @@ class TcpServer:
                             raise ConnectionAbortedError
                         else:
                             src += chunk
-                    line0, line1 = protocol_parsing(src)
-                    self.client_socket.sendall(line0)
-                    self.client_socket.sendall(line1)
+                            
+                    parser = Parser(src)
+                    while self.flag != 2:
+                        ret = parser.protocol_parsing()
+                        if ret == None:
+                            raise ConnectionAbortedError
+                        
+                        line, self.flag = ret
+                        self.client_socket.sendall(line)
 
                     self.flag = 0
             else:

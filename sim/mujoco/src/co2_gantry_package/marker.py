@@ -29,6 +29,12 @@ class Marker:
     def toggle(self):
         self.set_laser(not self.on)
 
+    def laser_on(self):
+        self.set_laser(True)
+
+    def laser_off(self):
+        self.set_laser(False)
+        
     def _paint(self):
         rgba = self.m.mat_rgba[self.beam_mat]
         rgba[3] = 0.85 if self.on else 0.0

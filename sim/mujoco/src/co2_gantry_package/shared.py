@@ -15,6 +15,7 @@ shared_dict = {
 
 def shared_mem_enqueue(data, key: str = "point_set_queue"):
     flag = 0
+
     for dict_key in shared_dict.keys():
         if key == dict_key and key.endswith("queue"):
             flag = 1
@@ -22,8 +23,8 @@ def shared_mem_enqueue(data, key: str = "point_set_queue"):
         logging.warning(f"{key}: Enqueue, Failed to match dictionary key")
         return False
     
-    logging.info(f"{key}: Enqueue successfully")
     shared_dict[key].put_nowait(data)
+    logging.info(f"{key}: Enqueue successfully")
     shared_dict["motion_is_start_sem"].release()
     
     return True
@@ -37,6 +38,6 @@ def shared_mem_dequeue(key: str = "point_set_queue"):
         logging.warning(f"{key}: Dequeue, Failed to match dictionary key")
         return None
     
-    logging.info(f"{key}: Dequeue successfully")
     data = shared_dict[key].get_nowait()
+    logging.info(f"{key}: Dequeue successfully")
     return data
