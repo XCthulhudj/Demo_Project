@@ -43,7 +43,7 @@ build/main.o: main.cpp $(DEPS) # 冒号后面是依赖文件，main.cpp是第一
 	if not exist build mkdir build
 	$(CXX) $(CCFLAGS) -c $< -o $@
 
-build/mmath.o: src/mmath.cpp $(DEPS)
+build/mmath.o: src/mmath.cpp $(DEPS) # build/mmath.o是当前规则的目标文件，$@就是build/mmath.o
 	if not exist build mkdir build
 	$(CXX) $(CCFLAGS) -c $< -o $@
 
